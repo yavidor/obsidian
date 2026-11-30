@@ -1,0 +1,17 @@
+{
+	"nodes":[
+		{"id":"733c2e6f3929006a","x":60,"y":260,"width":250,"height":60,"color":"1","type":"text","text":"[[קומפיילר|Compiler]]"},
+		{"id":"b8b7051081b6332f","type":"text","text":"Program","x":-460,"y":-100,"width":250,"height":60,"color":"1"},
+		{"id":"6ae7b3f9e0a7f62d","type":"text","text":"Programming Language","x":-290,"y":100,"width":250,"height":60,"color":"6"},
+		{"id":"b5f0ca2316cbd4c1","x":-140,"y":420,"width":250,"height":60,"type":"text","text":"[[אסמבלר|Assembler]]"},
+		{"id":"c514b47c8a26bb98","x":-180,"y":620,"width":250,"height":60,"type":"text","text":"[[שפת מכונה|Machine Code]]"},
+		{"id":"783cffafd4ac978c","x":-220,"y":840,"width":250,"height":60,"type":"text","text":"CPU"}
+	],
+	"edges":[
+		{"id":"eab1b79fdeb3b33b","fromNode":"b8b7051081b6332f","fromSide":"bottom","toNode":"6ae7b3f9e0a7f62d","toSide":"left"},
+		{"id":"91579c561ddb516f","fromNode":"6ae7b3f9e0a7f62d","fromSide":"bottom","toNode":"733c2e6f3929006a","toSide":"left"},
+		{"id":"1785190e74af27da","fromNode":"733c2e6f3929006a","fromSide":"bottom","toNode":"b5f0ca2316cbd4c1","toSide":"top"},
+		{"id":"6ba3006198149fbb","fromNode":"b5f0ca2316cbd4c1","fromSide":"bottom","toNode":"c514b47c8a26bb98","toSide":"top"},
+		{"id":"dbf0d5d64f9c29a5","fromNode":"c514b47c8a26bb98","fromSide":"bottom","toNode":"783cffafd4ac978c","toSide":"top"}
+	]
+}
