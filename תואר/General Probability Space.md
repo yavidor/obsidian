@@ -13,7 +13,7 @@ aliases:
   - Prob. Space
   - prob. space
   - probability space
-modified: 2026-11-28T14:16:41+02:00
+modified: 2026-11-30T16:26:37+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition

@@ -8,7 +8,7 @@ uni_subjects:
   - הסתברות
 cssclasses:
   - ltr
-modified: 2026-11-28T14:16:35+02:00
+modified: 2026-11-30T13:10:48+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition
@@ -172,7 +172,7 @@ $$
 \end{document}
 ```
 ## Theorem - CDF Properties
-The CDF always satisfies
+The CDF $F_{X}$ always satisfies
 1. $F_{X}$ is non-decreasing
 2. $\displaystyle \lim_{ t \to \infty }F_{X}\left( t \right)=1$
 3. $\displaystyle \lim_{ t \to -\infty }F_{X}\left( t \right)=0$
