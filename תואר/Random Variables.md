@@ -12,7 +12,7 @@ aliases:
   - random variable
 cssclasses:
   - ltr
-modified: 2026-11-28T14:16:52+02:00
+modified: 2026-12-01T10:00:38+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition
@@ -155,3 +155,52 @@ If $g:\mathbb{R}\to \left[ 0,\infty \right)$ is piece-wise continuous and $\int_
 Define $G\left( t \right)= \int_{-\infty}^{t} g$. $G$ is cont, non-decreasing and $\lim_{ t \to -\infty }G\left( t \right)=0$.
 From the assumption, $\lim_{ t \to \infty }G\left( t \right)=\int_{-\infty}^{\infty} g=1$
 Therefore there exists a random variable $X$ with CDF $G$ (from the theorem we proved [[Distribution#Theorem - Every CDF has a random variable|here]]), and then by definition $X$ is cont. with a density function $g$.
+# Normal Random Variables
+We say $X$ is <u>normal</u> with parameters $\mu \in \mathbb{R}, \sigma^{2}>0$ if $X$ has density
+
+```tikz
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\begin{document}
+\begin{tikzpicture}
+\definecolor{etBlue}{HTML}{3498DB}
+\definecolor{etzTick}{HTML}{8B8D98}
+\definecolor{etzAxis}{HTML}{B4B7C2}
+\definecolor{etzGrid}{HTML}{61719B}
+\begin{axis}[
+  width=10cm, height=10cm,
+  xlabel={$t$}, ylabel={$F_X (t)$},
+  xmin=-3, xmax=3, ymin=-0.1, ymax=0.425,
+  axis x line=middle, axis y line=middle,
+  axis line style={draw=etzAxis, line width=0.45pt, -},
+  major tick length=0pt, minor tick length=0pt,
+  tick label style={font=\scriptsize, text=etzTick},
+  xlabel style={at={(axis description cs:1,0.190476)}, anchor=west, xshift=3pt},
+  ylabel style={at={(axis description cs:0.5,1)}, anchor=south, yshift=3pt},
+  grid=major,
+  major grid style={draw=etzGrid, draw opacity=0.12}, minor grid style={draw=etzGrid, draw opacity=0.06},
+  xticklabels={},
+  x tick style={draw=none},
+  yticklabels={},
+  y tick style={draw=none},
+  trig format plots=rad,
+  unbounded coords=jump,
+  restrict x to domain=-63:63, restrict y to domain=-5.35:5.675,
+  clip mode=individual,
+]
+% f
+\addplot[etBlue, thick, domain=-3:3, samples=300, forget plot] {(1/sqrt((2*pi)*(1^2)))*(e^(-(((x-0)^2)/(2*(1^2)))))};
+\end{axis}
+\end{tikzpicture}
+\end{document}
+```
+In calculus one shows that 
+$$
+ \int_{-\infty}^{\infty} e^{ -\frac{t^{2}}{2} } \, dt = \sqrt{2\pi} 
+$$
+The CDF of $X\sim N\left( 0,1 \right)$ is
+$$
+	F_{X}\left( t \right) = \int_{-\infty}^{t} \frac{1}{\sqrt{2\pi}}e^{ \frac{-u^{2}}{2} } \, du 
+$$
+This is not a [[פונקציה#פונקציות אלמנטריות|elementary function]], usually denoted by $\Phi \left( t \right)$
+# Not Discrete - Not Continuous Random Variables 
