@@ -12,7 +12,7 @@ aliases:
   - random variable
 cssclasses:
   - ltr
-modified: 2026-12-01T10:50:34+02:00
+modified: 2026-12-01T11:13:11+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition
@@ -204,6 +204,11 @@ $$
 $$
 This is not a [[פונקציה#פונקציות אלמנטריות|elementary function]], usually denoted by $\Phi \left( t \right)$
 # Not Discrete - Not Continuous Random Variables
+
+> [!WARNING] Major Yapping
+> I have no idea what's going on in the second example. But I don't think it really matters.
+> It is interesting though...
+
 ## Example
 Flip a fair coin.
 If it falls on heads, let $X$ be discrete such that $\mathbb{P}_{X}\left( 1 \right)=\mathbb{P}_{X}\left( 4 \right)= \frac{1}{2}$.
@@ -293,7 +298,7 @@ Consider the product space\
 $$
 	\Omega^{\infty}= \left\{ \left( \omega_{1},\omega_{2},\omega_{3},\ldots \right) :\omega _{i}\in \left\{ 0,1 \right\}  \right\} 
 $$
-We have $\mathbb{P}\left( \omega_{i} =1\right)= \mathbb{P}\left( \omega_{i}=0 \right)=\frac{1}{2}$ and the $\omega_{i}'s$ are ind
+We have $\mathbb{P}\left( \omega_{i} =1\right)= \mathbb{P}\left( \omega_{i}=0 \right)=\frac{1}{2}$ and the $\omega_{i}$'s are ind
 Define $X:\Omega\to \mathbb{R}$  as
 $$
 	X\left( \omega_{1},\omega_{2},\ldots \right) = \sum_{n=1}^{\infty} \frac{2\omega_{n}}{3^{n}}
@@ -303,3 +308,22 @@ $$
 	X = 0.\left( 2\omega_{1} \right) \left( 2\omega_{2} \right) \left( 2\omega_{3} \right) \ldots
 $$
 So if $C \subseteq \left[ 0,1 \right]$ is the cantor set $\mathbb{P}\left( X\in C \right)=1$
+For every $a\in \mathbb{R}$, $\mathbb{P}\left( X=a \right)=0$, since there's at most *one* $\omega \in\Omega^{\infty}$ such that $X\left( \omega \right)=a$.
+$X$ is also not cont, essentially since $C$ contains to intervals.
+I'm not sure what's the point here
+
+# Functions of random variables
+Let $\left( \Omega, \mathcal{F}, \mathbb{P}\right)$ be a probability space and $X:\Omega\to \mathbb{R}$ a random variable.
+Given $h:\mathbb{R}\to \mathbb{R}$ we can consider $h\left( X \right)= h \circ X$
+e.g $X^{2},e^{ X },\cos X$
+## Claim
+If $X$ is a random variable and $h:\mathbb{R}\to \mathbb{R}$ is piece-wise continuous (nice enough). Then $h\left( X \right)$ is a random variable.
+### Proposition
+If $X$ is a discrete random variable and $h:\mathbb{R}\to \mathbb{R}$ then $Y=h\left( X \right)$ is also discrete.
+$$
+	\mathbb{P}_{Y}\left( b \right) = \sum_{a:h\left( a \right) =b} \mathbb{P}_{X}\left( a \right) 
+$$
+#### Proof
+$$
+	\mathbb{P}_{Y}\left( b \right) =\mathbb{P}\left( Y=b \right)  = \mathbb{P}\left( h\left( X \right) =b \right) = \mathbb{P}\left( X\in h^{-1}\left( \left\{ b \right\}  \right)  \right) =\sum_{a \in h^{-1}\left( b \right) } P_{X}\left( a \right) 
+$$
