@@ -12,7 +12,7 @@ aliases:
   - random variable
 cssclasses:
   - ltr
-modified: 2026-12-01T10:18:39+02:00
+modified: 2026-12-01T10:20:28+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition
@@ -233,3 +233,4 @@ If $t\geq4$ then
 $$
 	F_{X}\left( t \right) = \frac{1}{2}\left( 1+1 \right) =1
 $$
+We'll draw it
