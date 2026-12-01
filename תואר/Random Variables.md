@@ -12,7 +12,7 @@ aliases:
   - random variable
 cssclasses:
   - ltr
-modified: 2026-12-01T10:00:38+02:00
+modified: 2026-12-01T10:18:39+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition
@@ -203,4 +203,33 @@ $$
 	F_{X}\left( t \right) = \int_{-\infty}^{t} \frac{1}{\sqrt{2\pi}}e^{ \frac{-u^{2}}{2} } \, du 
 $$
 This is not a [[פונקציה#פונקציות אלמנטריות|elementary function]], usually denoted by $\Phi \left( t \right)$
-# Not Discrete - Not Continuous Random Variables 
+# Not Discrete - Not Continuous Random Variables
+## Example
+Flip a fair coin.
+If it falls on heads, let $X$ be discrete such that $\mathbb{P}_{X}\left( 1 \right)=\mathbb{P}_{X}\left( 4 \right)= \frac{1}{2}$.
+If it falls on tail, take $X \sim Uni\left[ 2,3 \right]$..
+Write $B =\text{"The coin landed on head"}$
+And then
+$$
+	\begin{gather}
+	F_{X}\left( t \right) = \mathbb{P}\left( X\leq t \right)  = \mathbb{P}\left( X\leq t\big|B \right) \mathbb{P}\left( B \right) +\mathbb{P}Lr(X\leq t\big|B^{c})\mathbb{P}\left( B^{c} \right)  \\
+	= \frac{1}{2 \left( \mathbb{P}\left( X\leq t \big|B \right) + \mathbb{P}\left( X\leq t\big|B^{c} \right)  \right) }
+	\end{gather}
+$$
+If $t<1$ then $F_{X}\left( t \right)= \frac{1}{2}\left( 0+0 \right)=0$
+If $1\leq t< 2$ then
+$$
+	F_{X}\left( t \right) = \frac{1}{2}\left( \frac{1}{2}+0 \right)  = \frac{1}{4}
+$$
+If $2\leq t< 3$
+$$
+	F_{X}\left( t \right)  = \frac{1}{2}\left( \frac{1}{2}+ \frac{t-2}{3-2} \right)  = \frac{1}{2}t - \frac{3}{4}
+$$
+If $3\leq t<4$
+$$
+	F_{X} \left( t \right) = \frac{1}{2}\left( \frac{1}{2}+1 \right)  = \frac{3}{4}
+$$
+If $t\geq4$ then
+$$
+	F_{X}\left( t \right) = \frac{1}{2}\left( 1+1 \right) =1
+$$
