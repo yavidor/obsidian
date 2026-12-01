@@ -12,7 +12,7 @@ aliases:
   - random variable
 cssclasses:
   - ltr
-modified: 2026-12-01T10:20:28+02:00
+modified: 2026-12-01T10:50:34+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition
@@ -234,3 +234,72 @@ $$
 	F_{X}\left( t \right) = \frac{1}{2}\left( 1+1 \right) =1
 $$
 We'll draw it
+```tikz
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\begin{document}
+\begin{tikzpicture}
+\definecolor{etBlue}{HTML}{3498DB}
+\definecolor{etzTick}{HTML}{8B8D98}
+\definecolor{etzAxis}{HTML}{B4B7C2}
+\definecolor{etzGrid}{HTML}{61719B}
+\begin{axis}[
+  width=10cm, height=10cm,
+  xlabel={$t$}, ylabel={$F_X (t)$},
+  xmin=-2, xmax=7, ymin=-0.5, ymax=1.3,
+  axis x line=middle, axis y line=middle,
+  axis line style={draw=etzAxis, line width=0.45pt, -},
+  major tick length=0pt, minor tick length=0pt,
+  tick label style={font=\scriptsize, text=etzTick},
+  xlabel style={at={(axis description cs:1,0)}, anchor=west, xshift=3pt},
+  ylabel style={at={(axis description cs:0.142857,1)}, anchor=south, yshift=3pt},
+  grid=major,
+  major grid style={draw=etzGrid, draw opacity=0.12}, minor grid style={draw=etzGrid, draw opacity=0.06},
+  xtick={0,1,2,3,4,5},
+  xticklabels={{$\pgfmathprintnumber{0}$},{$\pgfmathprintnumber{1}$},{$\pgfmathprintnumber{2}$},{$\pgfmathprintnumber{3}$},{$\pgfmathprintnumber{4}$},{$\pgfmathprintnumber{5}$}},
+  ytick={0,0.25,0.5,0.75,1},
+  yticklabels={{},{$\pgfmathprintnumber{0.25}$},{$\pgfmathprintnumber{0.5}$},{$\pgfmathprintnumber{0.75}$},{$\pgfmathprintnumber{1}$}},
+  trig format plots=rad,
+  unbounded coords=jump,
+  restrict x to domain=-71:76, restrict y to domain=-15:16.5,
+  clip mode=individual,
+]
+% f1
+\addplot[etBlue, thick, domain=2:3, samples=10, forget plot] {((1/2)*x)-(3/4)};
+% f2
+\addplot[etBlue, thick, domain=3:4, samples=3, forget plot] {3/4};
+% f3
+\addplot[etBlue, thick, domain=1:2, samples=3, forget plot] {1/4};
+% f4
+\addplot[etBlue, very thick, domain=-5:1, samples=3, forget plot] {0};
+% f5
+\addplot[etBlue, thick, domain=4:10, samples=3, forget plot] {1};
+% S1
+\draw[etBlue, thin, dashed] (axis cs:1,0) -- (axis cs:1,0.25);
+% S2
+\draw[etBlue, thin, dashed] (axis cs:4,0.75) -- (axis cs:4,1);
+\end{axis}
+\end{tikzpicture}
+\end{document}
+```
+## Definition
+A random variable $X$ is called <u>mixed</u> if there exists
+- A discrete random variable $Y$
+- A continuous random variable $Z$
+- A number $0<\alpha<1$ such that $F_{X}= \alpha \cdot F_{Y}+ \left( 1-\alpha \right)F_{Z}$
+Note that $F_{X}$ is indeed non-decreasing, cont from the right with limit ${0}$ at $-\infty$ and ${1}$ at $\infty$
+### Example
+Consider the product space\
+$$
+	\Omega^{\infty}= \left\{ \left( \omega_{1},\omega_{2},\omega_{3},\ldots \right) :\omega _{i}\in \left\{ 0,1 \right\}  \right\} 
+$$
+We have $\mathbb{P}\left( \omega_{i} =1\right)= \mathbb{P}\left( \omega_{i}=0 \right)=\frac{1}{2}$ and the $\omega_{i}'s$ are ind
+Define $X:\Omega\to \mathbb{R}$  as
+$$
+	X\left( \omega_{1},\omega_{2},\ldots \right) = \sum_{n=1}^{\infty} \frac{2\omega_{n}}{3^{n}}
+$$
+Note that in base ${3}$
+$$
+	X = 0.\left( 2\omega_{1} \right) \left( 2\omega_{2} \right) \left( 2\omega_{3} \right) \ldots
+$$
+So if $C \subseteq \left[ 0,1 \right]$ is the cantor set $\mathbb{P}\left( X\in C \right)=1$
