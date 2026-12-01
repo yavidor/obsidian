@@ -12,7 +12,7 @@ aliases:
   - random variable
 cssclasses:
   - ltr
-modified: 2026-12-01T11:13:11+02:00
+modified: 2026-12-01T11:19:12+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition
