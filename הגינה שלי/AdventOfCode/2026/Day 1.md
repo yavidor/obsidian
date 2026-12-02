@@ -1,7 +1,13 @@
 ---
 permalink: 9511faa6-0563-47a9-bc17-1daa0940b91f
-modified: 2026-12-02T04:09:29+02:00
+modified: 2026-12-02T04:10:55+02:00
 created: 2026-12-01T21:52:49+02:00
+tags:
+  - aoc
+  - מדמח
+  - אישי
+cssclasses:
+  - ltr
 ---
 As of now, I still have not decided if I'm going to use C++ or Scheme.
 For now I'm doing it with scheme.
