@@ -19,6 +19,7 @@
   "formulaDefault3D": null,
   "chartLanguage": "words",
   "liveChart": true,
+  "noteDrag": true,
   "chartWords": {
     "words": {},
     "bundles": [],
@@ -34,6 +35,7 @@
   "imageBackground": "transparent",
   "svgFiles": false,
   "interfaceLanguage": "auto",
+  "chartColumns": false,
   "draft": {
     "savedAt": 1796553540276,
     "sourcePath": "תואר/סיכומים/סמסטר ג/אינפי 3/תרגול 6.md",
@@ -113,6 +115,6 @@
       ]
     }
   },
-  "whatsNewSeen": "6.0.0",
+  "whatsNewSeen": "6.3.1",
   "dragTipSeen": true
 }

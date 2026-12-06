@@ -23,10 +23,12 @@
     box-shadow: 0 1px 4px color-mix(in srgb, var(--interactive-accent) 30%, transparent);
 }
 
-/* Hover overlays: align buttons (left) + size slider (bottom). Hidden
-   until the user hovers (or focuses) the chart so the static reading
-   experience stays clean; the show-on-hover rule and the alignment of the
-   whole chart live in src/ui/inline.css (.etz-inline-stage, .etz-inline). */
+/* Hover overlays: align buttons (6.3: in a row at the top left, after the
+   reset icon of a chart dragged in the note, clear of the corner and edge
+   handles in src/ui/columns.css). Hidden until the user hovers (or focuses)
+   the chart so the static reading experience stays clean; the show-on-hover
+   rule and the alignment of the whole chart live in src/ui/inline.css
+   (.etz-inline-stage, .etz-inline). */
 .tikz-rendered-controls {
     position: absolute;
     opacity: 0;
@@ -36,25 +38,16 @@
 }
 
 .tikz-rendered-align {
-    top: 50%;
-    left: 8px;
-    transform: translateY(-50%);
+    top: 12px;
+    left: 12px;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 4px;
 }
 
-.tikz-rendered-size {
-    bottom: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(70%, 320px);
-    display: flex;
-    align-items: center;
-    padding: 6px 10px;
-    background: color-mix(in srgb, var(--background-primary) 92%, transparent);
-    border-radius: 999px;
-    box-shadow: 0 1px 4px color-mix(in srgb, var(--background-modifier-border) 60%, transparent);
+/* The reset icon (src/ui/notedrag.css) holds the first place of the row. */
+.etz-inline-stage.etz-has-reset > .tikz-rendered-align {
+    left: 46px;
 }
 
 .tikz-rendered-btn {
@@ -81,13 +74,6 @@
 .tikz-rendered-btn svg {
     width: 16px;
     height: 16px;
-}
-
-.tikz-rendered-slider {
-    flex: 1;
-    width: 100%;
-    cursor: ew-resize;
-    accent-color: var(--interactive-accent);
 }
 
 .tikz-block-error {
@@ -923,6 +909,707 @@ button.etz-fn-pill:focus-visible {
     font-size: var(--etz-font-small);
 }
 
+/* ---- src/ui/columns.css ---- */
+/* 6.3: charts in notes resize like panes, sit beside the note's text as
+   columns, and keep Markdown rows under them (src/columns). Handles sit on
+   the chart's edges, the + buttons outside them, so the two never compete. */
+
+.etz-inline {
+    position: relative;
+}
+
+/* ------------------------------------------------------- resize handles */
+
+.etz-resize-handle {
+    position: absolute;
+    z-index: 6;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    touch-action: none;
+    outline: none;
+}
+
+.etz-inline-stage:hover > .etz-resize-handle,
+.etz-inline-stage.etz-resizing > .etz-resize-handle,
+.etz-inline-stage > .etz-resize-handle:focus-visible {
+    opacity: 1;
+}
+
+.etz-inline-stage > .etz-resize-handle.tikz-hidden {
+    display: none;
+}
+
+.etz-resize-e,
+.etz-resize-w {
+    top: 12%;
+    bottom: 12%;
+    width: 14px;
+    cursor: ew-resize;
+}
+
+.etz-resize-e {
+    right: -7px;
+}
+
+.etz-resize-w {
+    left: -7px;
+}
+
+.etz-resize-s {
+    left: 14%;
+    right: 14%;
+    bottom: -7px;
+    height: 14px;
+    cursor: ns-resize;
+}
+
+.etz-resize-e::after,
+.etz-resize-w::after,
+.etz-resize-s::after {
+    content: '';
+    position: absolute;
+    border-radius: 4px;
+    background-color: var(--interactive-accent);
+}
+
+.etz-resize-e::after,
+.etz-resize-w::after {
+    left: 5px;
+    top: 50%;
+    width: 4px;
+    height: 38px;
+    margin-top: -19px;
+}
+
+.etz-resize-s::after {
+    top: 5px;
+    left: 50%;
+    height: 4px;
+    width: 38px;
+    margin-left: -19px;
+}
+
+.etz-resize-corner {
+    width: 16px;
+    height: 16px;
+}
+
+.etz-resize-corner::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background-color: var(--background-primary);
+    border: 2px solid var(--interactive-accent);
+}
+
+.etz-resize-nw {
+    left: -8px;
+    top: -8px;
+    cursor: nwse-resize;
+}
+
+.etz-resize-ne {
+    right: -8px;
+    top: -8px;
+    cursor: nesw-resize;
+}
+
+.etz-resize-sw {
+    left: -8px;
+    bottom: -8px;
+    cursor: nesw-resize;
+}
+
+.etz-resize-se {
+    right: -8px;
+    bottom: -8px;
+    cursor: nwse-resize;
+}
+
+/* 6.3.1: no room beyond a side (src/columns/edges.ts): the handles of that side stand just inside the edge. */
+.etz-inline-stage.etz-handles-in-left > .etz-resize-w,
+.etz-inline-stage.etz-handles-in-left > .etz-resize-nw,
+.etz-inline-stage.etz-handles-in-left > .etz-resize-sw {
+    left: 0;
+}
+
+.etz-inline-stage.etz-handles-in-right > .etz-resize-e,
+.etz-inline-stage.etz-handles-in-right > .etz-resize-ne,
+.etz-inline-stage.etz-handles-in-right > .etz-resize-se {
+    right: 0;
+}
+
+.etz-resize-handle:focus-visible::after {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--interactive-accent) 35%, transparent);
+}
+
+/* The readout during a resize: "9.8 × 7 cm · 56 % · text beside". */
+.etz-resize-readout {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    z-index: 7;
+    transform: translateX(-50%);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background-color: var(--interactive-accent);
+    color: var(--text-on-accent);
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.etz-inline-stage.etz-resizing > .etz-resize-readout {
+    opacity: 1;
+}
+
+/* While a handle is dragged the readout takes the top: the align buttons, which cannot be used then, step back (on a narrow chart they sat under it). */
+.etz-inline-stage.etz-resizing > .tikz-rendered-controls,
+.etz-inline-stage.etz-resizing:hover > .tikz-rendered-controls,
+.etz-inline-stage.etz-resizing:focus-within > .tikz-rendered-controls {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* The guide at half the note, where a width snaps. */
+.etz-resize-guide {
+    position: absolute;
+    top: -8px;
+    bottom: -8px;
+    left: 100%;
+    width: 0;
+    z-index: 6;
+    border-left: 1px dashed var(--interactive-accent);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.etz-resize-guide.is-left {
+    left: 0;
+}
+
+.etz-resize-guide.is-on {
+    opacity: 1;
+}
+
+.etz-resize-guide > span {
+    position: absolute;
+    top: -18px;
+    left: 4px;
+    color: var(--interactive-accent);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.etz-inline-stage.etz-resizing > .tikz-rendered-chart.etz-inline-box {
+    outline-color: var(--interactive-accent);
+}
+
+/* ------------------------------------------------- + Add column (sides) */
+
+button.etz-col-plus {
+    position: absolute;
+    top: 50%;
+    z-index: 6;
+    width: 22px;
+    height: 22px;
+    margin-top: -11px;
+    padding: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-primary);
+    color: var(--text-muted);
+    box-shadow: var(--shadow-s);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+/* A bridge from the chart's edge to the +, so the pointer can reach it. */
+button.etz-col-plus::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    width: 22px;
+}
+
+/* 6.3.1: --etz-plus-out-left and -right bring the + nearer the chart where the note leaves less room (src/columns/edges.ts). */
+button.etz-col-plus-left {
+    left: calc(-1 * var(--etz-plus-out-left, 38px));
+}
+
+button.etz-col-plus-left::before {
+    left: 100%;
+    width: calc(var(--etz-plus-out-left, 38px) - 16px);
+}
+
+button.etz-col-plus-right {
+    right: calc(-1 * var(--etz-plus-out-right, 38px));
+}
+
+button.etz-col-plus-right::before {
+    right: 100%;
+    width: calc(var(--etz-plus-out-right, 38px) - 16px);
+}
+
+/* No room at all beside the chart: the + just inside its edge, past the handle of the edge. */
+.etz-inline-stage.etz-plus-in-left > button.etz-col-plus-left {
+    left: 16px;
+}
+
+.etz-inline-stage.etz-plus-in-right > button.etz-col-plus-right {
+    right: 16px;
+}
+
+.etz-inline-stage.etz-plus-in-left > button.etz-col-plus-left::before,
+.etz-inline-stage.etz-plus-in-right > button.etz-col-plus-right::before {
+    display: none;
+}
+
+.etz-inline-stage.etz-col-addable > button.etz-col-plus {
+    display: flex;
+}
+
+.etz-inline-stage.etz-col-addable:hover > button.etz-col-plus {
+    opacity: 0.55;
+    pointer-events: auto;
+}
+
+.etz-inline-stage.etz-col-addable > button.etz-col-plus:hover,
+.etz-inline-stage.etz-col-addable > button.etz-col-plus:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+    color: var(--interactive-accent);
+    border-color: var(--interactive-accent);
+}
+
+.etz-inline-stage.etz-resizing > button.etz-col-plus {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 6.3.1: in Live Preview the code block's box cut the + and the handles where they stand outside the chart:
+   Obsidian gives every block widget `contain: paint` (important) and hides its overflow on hover. The block
+   of a chart draws up to 40 px beyond its box instead; six classes outweigh Obsidian's hover rule (five). */
+.markdown-source-view.mod-cm6 .cm-content > .cm-embed-block.cm-embed-block:has(> .etz-chart-block) {
+    overflow: visible;
+    overflow-clip-margin: 40px;
+}
+
+/* ------------------------------------------------------------- columns */
+
+/* The chart's block takes no height while it is a column: the chart sits at its side. */
+.etz-col-host {
+    position: relative;
+    height: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+}
+
+.etz-col-host > .etz-inline {
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    margin: 0;
+}
+
+.etz-col-host-right > .etz-inline {
+    right: 0;
+    left: auto;
+}
+
+.etz-col-host-left > .etz-inline {
+    left: 0;
+    right: auto;
+}
+
+/* The text beside a chart is narrowed by a transparent border on the chart's side, never by a margin or a
+   width: themes set those with the important flag (Minimal: margin-inline auto, important, and a width on every
+   block of the note, which would centre a narrowed block across the whole note). The selectors weigh five or six classes,
+   so a theme's rule for blocks in a state cannot take the border away: Minimal's
+   `.markdown-source-view.mod-cm6 .cm-embed-block:hover { border: 0 }` (four classes, loaded after the plugin)
+   moved a $$ formula in a column under the chart while the pointer was on it. */
+
+/* Reading view: the sections beside the chart. */
+.markdown-preview-view .markdown-preview-section > div.etz-col-text.etz-col-text.etz-col-right {
+    border-inline-end: var(--etz-col-side, 0px) solid transparent;
+    background-clip: padding-box;
+}
+
+.markdown-preview-view .markdown-preview-section > div.etz-col-text.etz-col-text.etz-col-left {
+    border-inline-start: var(--etz-col-side, 0px) solid transparent;
+    background-clip: padding-box;
+}
+
+.markdown-preview-section > div.etz-col-text.etz-col-last {
+    padding-bottom: var(--etz-col-pad, 0px);
+}
+
+/* Live Preview: the lines beside the chart get the border through line decorations, the block widgets in the
+   column (a $$ formula, a table, a callout) as classes on their element (src/columns/live.ts), and a spacer
+   fills the column down to the chart's bottom when its text is shorter. */
+.markdown-source-view.mod-cm6 .cm-contentContainer > .cm-content > .cm-line.etz-col-line-right,
+.markdown-source-view.mod-cm6 .cm-contentContainer > .cm-content > .etz-col-block.etz-col-block-right {
+    border-inline-end: var(--etz-col-side, 0px) solid transparent;
+    background-clip: padding-box;
+}
+
+.markdown-source-view.mod-cm6 .cm-contentContainer > .cm-content > .cm-line.etz-col-line-left,
+.markdown-source-view.mod-cm6 .cm-contentContainer > .cm-content > .etz-col-block.etz-col-block-left {
+    border-inline-start: var(--etz-col-side, 0px) solid transparent;
+    background-clip: padding-box;
+}
+
+/* The layer of Live Preview's column charts, in the editor's scroller (src/columns/live.ts). */
+.etz-col-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    z-index: 3;
+}
+
+.etz-col-overlay > .etz-col-slot {
+    position: absolute;
+    left: var(--etz-slot-left, 0px);
+    top: var(--etz-slot-top, 0px);
+    width: var(--etz-slot-width, 0px);
+    height: 0;
+}
+
+.etz-col-spacer {
+    height: var(--etz-col-spacer, 0px);
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.etz-col-end-line {
+    color: var(--text-faint);
+    font-size: var(--font-ui-smaller);
+}
+
+/* The boundary: shown while the pointer is over the column. */
+.etz-col-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: var(--etz-col-bottom, 0px);
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    --etz-col-ink: color-mix(in srgb, var(--interactive-accent) 55%, transparent);
+}
+
+.etz-col-layer.is-shown {
+    opacity: 1;
+}
+
+.etz-col-layer.tikz-hidden {
+    display: none;
+}
+
+.etz-col-start,
+.etz-col-end {
+    position: absolute;
+    left: var(--etz-col-text-left, 0px);
+    width: var(--etz-col-text-width, 0px);
+    border-top: 1.5px dashed var(--etz-col-ink);
+}
+
+.etz-col-start {
+    top: -6px;
+    border-top-style: dotted;
+}
+
+.etz-col-end {
+    top: var(--etz-col-end, 0px);
+}
+
+.etz-col-divider {
+    position: absolute;
+    top: -20px;
+    bottom: 0;
+    left: var(--etz-col-line, 0px);
+    border-left: 1.5px dashed var(--etz-col-ink);
+}
+
+button.etz-col-handle {
+    position: absolute;
+    top: var(--etz-col-end, 0px);
+    left: calc(var(--etz-col-text-left, 0px) + var(--etz-col-text-width, 0px) / 2);
+    transform: translate(-50%, -50%);
+    height: auto;
+    padding: 2px 10px 2px 8px;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--interactive-accent);
+    color: var(--text-on-accent);
+    box-shadow: var(--shadow-s);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: ns-resize;
+    touch-action: none;
+    pointer-events: auto;
+}
+
+button.etz-col-handle .etz-col-grip {
+    display: inline-block;
+    margin-right: 4px;
+    transform: rotate(90deg);
+}
+
+/* The end line and its handle only where the person put the end (or while a drag chooses one); a column that
+   ends by itself has the grip at the bottom of the dividing line instead. */
+.etz-col-layer:not(.shows-end) > .etz-col-end,
+.etz-col-layer:not(.shows-handle) > button.etz-col-handle,
+.etz-col-layer:not(.shows-grip) > button.etz-col-end-grip {
+    display: none;
+}
+
+/* Dragged onto the end the column has by itself: letting go there leaves no end line. */
+.etz-col-layer.is-at-auto > .etz-col-end {
+    border-top-style: dotted;
+}
+
+/* The grip: seen only while the pointer is on its spot (or it has the keyboard, or it is dragged). */
+button.etz-col-end-grip {
+    position: absolute;
+    top: var(--etz-col-grip, 0px);
+    left: var(--etz-col-line, 0px);
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--interactive-accent);
+    cursor: ns-resize;
+    touch-action: none;
+    pointer-events: auto;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+button.etz-col-end-grip::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 1px solid var(--etz-col-ink);
+    background-color: var(--background-primary);
+    box-shadow: var(--shadow-s);
+}
+
+button.etz-col-end-grip svg {
+    position: relative;
+    width: 12px;
+    height: 12px;
+}
+
+button.etz-col-end-grip:hover,
+button.etz-col-end-grip:focus-visible,
+.etz-col-layer.is-dragging > button.etz-col-end-grip {
+    opacity: 1;
+}
+
+button.etz-col-end-grip:focus-visible::before {
+    box-shadow: 0 0 0 2px var(--interactive-accent);
+}
+
+/* Above the start line, clear of the chart's corner handle. */
+button.etz-col-close {
+    position: absolute;
+    top: -20px;
+    left: var(--etz-col-line, 0px);
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--etz-col-ink);
+    background-color: var(--background-primary);
+    color: var(--interactive-accent);
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+button.etz-col-close:hover {
+    background-color: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+
+.etz-col-layer:not(.is-shown) > button {
+    pointer-events: none;
+}
+
+/* ----------------------------------------------------- rows under a chart */
+
+.etz-rows {
+    margin-top: 6px;
+}
+
+.etz-rows.is-empty {
+    margin-top: 0;
+}
+
+.etz-rows-list {
+    display: flex;
+    flex-direction: column;
+    outline: none;
+}
+
+.etz-rows-list.is-selecting {
+    user-select: none;
+}
+
+.etz-row {
+    position: relative;
+    min-height: 34px;
+    padding: 6px 8px 6px 22px;
+    border-top: 1px solid var(--background-modifier-border);
+    cursor: text;
+}
+
+.etz-row:last-child {
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.etz-inline-live .etz-row {
+    cursor: default;
+}
+
+.etz-row.is-selected {
+    background-color: color-mix(in srgb, var(--interactive-accent) 16%, transparent);
+}
+
+.etz-row-grip {
+    position: absolute;
+    left: 3px;
+    top: 9px;
+    width: 14px;
+    color: var(--text-faint);
+    font-size: 11px;
+    letter-spacing: -2px;
+    cursor: grab;
+    user-select: none;
+    opacity: 0;
+}
+
+.etz-row:hover > .etz-row-grip,
+.etz-row.is-selected > .etz-row-grip {
+    opacity: 1;
+}
+
+.etz-row-body > :first-child {
+    margin-top: 0;
+}
+
+.etz-row-body > :last-child {
+    margin-bottom: 0;
+}
+
+.etz-row-body.is-placeholder {
+    color: var(--text-faint);
+}
+
+textarea.etz-row-field {
+    width: 100%;
+    min-height: 64px;
+    resize: vertical;
+    font-family: var(--font-monospace);
+    font-size: var(--font-ui-small);
+    line-height: 1.5;
+}
+
+/* The + under the last row: outside the chart, below the bottom edge's handle. */
+button.etz-rows-add {
+    position: absolute;
+    left: 50%;
+    bottom: -30px;
+    z-index: 6;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-primary);
+    color: var(--text-muted);
+    box-shadow: var(--shadow-s);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+button.etz-rows-add::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    right: -6px;
+    bottom: 100%;
+    height: 10px;
+}
+
+.etz-inline:hover > .etz-rows > button.etz-rows-add {
+    opacity: 0.55;
+    pointer-events: auto;
+}
+
+.etz-inline:hover > .etz-rows > button.etz-rows-add:hover,
+.etz-rows > button.etz-rows-add:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+    color: var(--interactive-accent);
+    border-color: var(--interactive-accent);
+}
+
+@media print {
+    .etz-resize-handle,
+    .etz-resize-readout,
+    .etz-resize-guide,
+    button.etz-col-plus,
+    .etz-col-layer,
+    button.etz-rows-add,
+    .etz-row-grip {
+        display: none;
+    }
+}
+
 /* ---- src/ui/dock.css ---- */
 /* Sliders dock under the preview (src/ui/slidersDock.ts). Lives in the
    preview pane's flex column between the chart and the action bar; it
@@ -1275,6 +1962,18 @@ svg.etz-drag-layer {
 
 .etz-drag-snap circle {
     stroke-linecap: butt;
+}
+
+/* 6.3: a label that can be dragged into place: a dashed ring around it,
+   and while it is dragged a faint box where the chart would put it. */
+.etz-drag-layer .etz-drag-label-ring rect {
+    fill: none;
+    stroke: var(--interactive-accent);
+}
+
+.etz-drag-layer .etz-drag-label-ghost rect {
+    fill: none;
+    stroke: var(--text-faint);
 }
 
 /* ---------------------------------------------------------- hint */
@@ -3056,6 +3755,17 @@ button.etz-help-tile:hover > .etz-help-tile-chart {
     pointer-events: auto;
 }
 
+/* 6.3: the align buttons look like the reset icon next to them (Obsidian's own button rule would make them grey). */
+.etz-inline-stage > .tikz-rendered-align > button.tikz-rendered-btn {
+    background-color: color-mix(in srgb, var(--background-primary) 92%, transparent);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--background-modifier-border) 50%, transparent);
+}
+
+.etz-inline-stage > .tikz-rendered-align > button.tikz-rendered-btn:hover {
+    background-color: var(--background-modifier-hover);
+    color: var(--interactive-accent);
+}
+
 /* The SVG fills the box; its viewBox keeps the proportions. */
 .etz-inline-box > svg.etz-inline-svg {
     display: block;
@@ -3066,7 +3776,7 @@ button.etz-help-tile:hover > .etz-help-tile-chart {
 
 /* The 3D renderer passes a measured pixel size to its root. In a note the
    box already has the chart's aspect ratio, so the root simply fills it
-   and follows the width slider without a re-render. */
+   and follows a resize of the box without a re-render. */
 .etz-inline-box > .tikz-3d-root {
     width: 100%;
     height: 100%;
@@ -4803,6 +5513,82 @@ button.etz-icon-btn.etz-live-play[aria-pressed='true'] {
     border: 0;
 }
 
+/* ---- src/ui/notedrag.css ---- */
+/* 6.3: drag a chart in the note (src/notes6/noteDrag.ts): the cursor over
+   a part that moves, the hint while it moves and the reset icon at the top
+   left of a chart that differs from its note. The halo, the ghost, the
+   pivot and the snap ring are the editor's overlay (drag.css). */
+
+.etz-inline .tikz-rendered-chart.etz-inline-box.is-over-object {
+    cursor: grab;
+}
+
+.etz-inline .tikz-rendered-chart.etz-inline-box.is-dragging-object {
+    cursor: grabbing;
+}
+
+/* A restricted move shows its axis, also while dragging. */
+.etz-inline .tikz-rendered-chart.etz-inline-box.is-over-object-ns {
+    cursor: ns-resize;
+}
+
+.etz-inline .tikz-rendered-chart.etz-inline-box.is-over-object-ew {
+    cursor: ew-resize;
+}
+
+/* While a part moves, no text of the note is selected. */
+.etz-inline .tikz-rendered-chart.etz-inline-box.is-dragging-in-note {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* The hint follows the pointer over the chart and its controls. */
+.etz-inline-stage > .etz-drag-hint {
+    z-index: 7;
+}
+
+/* The reset icon: shown, not only on hover, while the chart differs from the note. At the top left, clear of the
+   corner handle (src/ui/columns.css) and before the align buttons (src/styles.css), which move one place right. */
+.etz-inline-stage > button.clickable-icon.etz-note-reset {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--background-modifier-border) 80%, transparent);
+    border-radius: 6px;
+    background-color: color-mix(in srgb, var(--background-primary) 92%, transparent);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--background-modifier-border) 50%, transparent);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.etz-inline-stage > button.clickable-icon.etz-note-reset:hover {
+    background-color: var(--background-modifier-hover);
+    color: var(--interactive-accent);
+}
+
+.etz-inline-stage > button.clickable-icon.etz-note-reset:focus-visible {
+    box-shadow: 0 0 0 2px var(--interactive-accent);
+}
+
+.etz-inline-stage > button.clickable-icon.etz-note-reset svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* A printout shows the chart as it stands, without the icon. */
+@media print {
+    .etz-inline-stage > button.clickable-icon.etz-note-reset {
+        display: none;
+    }
+}
+
 /* ---- src/ui/notes6.css ---- */
 /* Notes and interaction (6.0 B): the menu of Ask the curve (src/notes6/askMenu.ts) and the
    faint answer it shows; the parts of the hover card for sets, maps and inequalities. */
@@ -5663,8 +6449,8 @@ textarea.etz-code-textarea {
 
 /* ---- src/ui/whatsnew.css ---- */
 /* "What's new" popup (src/ui/whatsNewModal.ts): the name and the button
-   "Watch the film" on top, a slideshow of 6.0 (each slide a live chart in a
-   16:9 stage, then a label, a title, one line and Try it; the last slide the
+   "Watch the film" on top, a slideshow (each slide a live chart or a picture
+   in a 16:9 stage, then a label, a title, one line and Try it; one slide the
    film), and the footer with the dots, Back and Next. Theme colours only, so
    light and dark both work. The modal is as wide as the window lets the
    stage be 16:9 with the rest in view. */
@@ -5916,6 +6702,22 @@ p.etz-whatsnew-slide-text {
     }
 }
 
+/* -------------------------------------------------------------- pictures */
+
+/* A picture of the plugin (light theme) on white, so it also reads in a dark theme. */
+.etz-whatsnew-stage.mod-picture {
+    padding: 0;
+    background-color: #ffffff;
+}
+
+img.etz-whatsnew-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+}
+
 /* ------------------------------------------------------------------ film */
 
 /* The poster fills the stage; YouTube's player takes its place after Play. */
@@ -6028,7 +6830,7 @@ a.etz-whatsnew-youtube:hover {
 
 /* ---------------------------------------------------------------- footer */
 
-/* Outside the scrolling content, so it stays in view: one dot per slide (the current one long), n / 7, Back and Next. */
+/* Outside the scrolling content, so it stays in view: one dot per slide (the current one long), n / N, Back and Next. */
 .etz-whatsnew-actions {
     display: flex;
     flex: 0 0 auto;
