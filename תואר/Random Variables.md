@@ -12,7 +12,7 @@ aliases:
   - random variable
 cssclasses:
   - ltr
-modified: 2026-12-01T11:19:12+02:00
+modified: 2026-12-06T20:28:55+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition
@@ -43,7 +43,7 @@ $$
 $$
 There are more examples [[תואר/סיכומים/סמסטר ג/הסתברות/הרצאה 5|here]]
 # Discrete random variables
-A Random Variable $X$ is <u>discrete</u> if $\exists c\subseteq \mathbb{R}$ at most countable such that 
+A Random Variable $X$ is <u>discrete</u> if $\exists C\subseteq \mathbb{R}$ at most countable such that 
 $$
 	\mathbb{P}\left( X\in C \right) =1
 $$
