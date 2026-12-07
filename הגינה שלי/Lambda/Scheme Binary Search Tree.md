@@ -2,7 +2,7 @@
 permalink: c1bec893-829c-49e1-96c5-e767502b5f29
 cssclasses:
   - ltr
-modified: 2026-11-27T18:41:03+02:00
+modified: 2026-12-07T13:08:06+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # The code
@@ -16,7 +16,7 @@ created: 2026-11-15T12:10:53+02:00
 A [[binary search tree]] (Also known as sorted binary tree, the combination of these two names explain what it does pretty well)
 A BST is a [[binary tree]] but with the following property:
 For each node $v$, every value in the left sub-tree of $v$ is lesser or equal to $v$, and every value in the right sub-tree of $v$ is greater or equal to $v$. 
-This means that the elements of a BST need to have some sort of a partial order (explained [[תואר/סיכומים/סמסטר א/מושגי יסוד במתמטיקה/הרצאה 12#יחסי סדר|here]])
+This means that the elements of a BST need to have some sort of a partial order (explained [[תואר/סיכומים/סמסטר א/מושגי יסוד במתמטיקה/הרצאה 12#יחסי סדר|here]]) (and even better [[יחס סדר|here]])
 # Implementation in Scheme
 By an arbitrary decision, equal values will go the the right sub-tree.
 Since we have [[Scheme Glossary#Pairs|only one data structure]], we'll build it with pairs.
