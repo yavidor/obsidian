@@ -12,7 +12,7 @@ aliases:
   - random variable
 cssclasses:
   - ltr
-modified: 2026-12-06T20:28:55+02:00
+modified: 2026-12-09T12:38:39+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition
@@ -294,7 +294,7 @@ A random variable $X$ is called <u>mixed</u> if there exists
 - A number $0<\alpha<1$ such that $F_{X}= \alpha \cdot F_{Y}+ \left( 1-\alpha \right)F_{Z}$
 Note that $F_{X}$ is indeed non-decreasing, cont from the right with limit ${0}$ at $-\infty$ and ${1}$ at $\infty$
 ### Example
-Consider the product space\
+Consider the product space
 $$
 	\Omega^{\infty}= \left\{ \left( \omega_{1},\omega_{2},\omega_{3},\ldots \right) :\omega _{i}\in \left\{ 0,1 \right\}  \right\} 
 $$

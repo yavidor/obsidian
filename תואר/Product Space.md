@@ -6,7 +6,7 @@ tags:
   - תואר
 uni_subjects:
   - הסתברות
-modified: 2026-11-28T14:16:46+02:00
+modified: 2026-12-09T13:15:58+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition/Theorem - Discrete Product Space
@@ -66,7 +66,7 @@ $$
 $$
 However if we say that $C$ is
 $C$ is *not* a product set, so the theorem doesn't say what $\mathbb{P}\left( C \right)$ should be.
-In this example, $\mathbb{P}$ on $\Omega$ is "just" the uniform measure, that is
+In this example, $\mathbb{P}$ on $\Omega$ is "just" the kuniform measure, that is
 $$
 	\mathbb{P}\left( C \right) = \frac{area\left( C \right) }{1}
 $$
@@ -79,7 +79,7 @@ So
 $$
 	\Omega=\Omega_{1}\times\Omega_{2}\times\ldots=\left\{ \left( \omega_{1},\omega_{2},\ldots \right) :\omega_{i}\in \left\{ H,T \right\}  \right\} 
 $$
-We see that $\Omega$ is *not* countable (as seen in [[תואר/סיכומים/סמסטר א/מושגי יסוד במתמטיקה/הרצאה 9#משפט קנטור|the ninth lecture in Concepts in Math]]). So this is not a discrete space
+We see that $\Omega$ is *not* countable ([[משפט קנטור|Cantor's theorem]]). So this is not a discrete space
 $$
 	\begin{gather}
 	
