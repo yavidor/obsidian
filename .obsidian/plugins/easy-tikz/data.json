@@ -37,8 +37,8 @@
   "interfaceLanguage": "auto",
   "chartColumns": false,
   "draft": {
-    "savedAt": 1796558774430,
-    "sourcePath": null,
+    "savedAt": 1797249572680,
+    "sourcePath": "תואר/סיכומים/סמסטר ג/אינפי 3/וובוורקים.md",
     "originalBlockText": null,
     "data": {
       "v": 4,
@@ -65,10 +65,10 @@
       "numbers_at_z": "",
       "gridSize": 5,
       "majorTickNum": 8,
-      "xmin": "-2",
-      "xmax": "2",
-      "ymin": "-2",
-      "ymax": "2",
+      "xmin": "-4.037",
+      "xmax": "3.933",
+      "ymin": "-3.442",
+      "ymax": "2.536",
       "zmin": "-5",
       "zmax": "5",
       "fitY": false,
@@ -92,17 +92,17 @@
       "previewSize": 760,
       "functions": [],
       "functions3D": [],
-      "tools": [
+      "tools": [],
+      "annotations": [],
+      "parameters": [
         {
-          "type": "python",
-          "color": "blue",
-          "code": "import numpy as np\nimport matplotlib.pyplot as plt\nnp.random.seed(1)\nangle = np.random.rand(120) * 2 * np.pi\nradius = np.concatenate([0.6 + 0.15 * np.random.randn(60), 1.5 + 0.15 * np.random.randn(60)])\nX = np.stack([radius * np.cos(angle), radius * np.sin(angle)], axis=1)\ny = np.repeat(np.array([0, 1]), 60)\nW1 = np.random.randn(2, 12) * 1.0\nb1 = np.zeros(12)\nW2 = np.random.randn(12) * 0.8\nb2 = 0.0\nGX, GY = np.meshgrid(np.linspace(-2, 2, 50), np.linspace(-2, 2, 50))\nG = np.stack([GX.ravel(), GY.ravel()], axis=1)\nsnaps = []\nfor step in range(601):\n    H = np.tanh(X @ W1 + b1)\n    p = 1 / (1 + np.exp(-(H @ W2 + b2)))\n    d = (p - y) / len(y)\n    dH = np.outer(d, W2) * (1 - H**2)\n    W2 = W2 - 2 * H.T @ d\n    b2 = b2 - 2 * np.sum(d)\n    W1 = W1 - 2 * X.T @ dH\n    b1 = b1 - 2 * np.sum(dH, axis=0)\n    if step % 10 == 0:\n        q = 1 / (1 + np.exp(-(np.tanh(G @ W1 + b1) @ W2 + b2)))\n        snaps.append(q.reshape(50, 50))\ndef frame(t):\n    k = int(t * 12) % (len(snaps) + 18) - 18\n    k = len(snaps) - 1 if k < 0 else k\n    plt.imshow(snaps[k], extent=(-2, 2, -2, 2), origin=\"lower\", cmap=\"coolwarm\", vmin=0, vmax=1, alpha=0.6, interpolation=\"bilinear\")\n    plt.contour(GX, GY, snaps[k], levels=[0.5], colors=\"black\", linewidths=2)\n    plt.scatter(X[y == 0, 0], X[y == 0, 1], color=\"C0\", s=30)\n    plt.scatter(X[y == 1, 0], X[y == 1, 1], color=\"C3\", s=30)\n    plt.title(f\"training step {k * 10}\")",
-          "id": "t0",
-          "name": "PY1"
+          "name": "s",
+          "value": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
         }
       ],
-      "annotations": [],
-      "parameters": [],
       "variables": "x, y",
       "equalScale": true,
       "showSlidersInNote": true
