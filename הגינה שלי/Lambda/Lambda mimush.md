@@ -1,6 +1,6 @@
 ---
 permalink: fa71a290-2ff3-4e9b-bb77-ba95d986da38
-modified: 2026-12-14T12:01:46+02:00
+modified: 2026-12-14T12:03:00+02:00
 created: 2026-12-02T18:39:53+02:00
 cssclasses:
   - ltr
@@ -23,10 +23,18 @@ $$
 $$
 P^{-} \equiv \lambda n.\pi^{2}_{1} \left( n ~p^{-}~\left< C_{0},C_{0} \right>  \right) 
 $$
-# Arithmatics
+# Arithmetic
 ## Addition
 $$
 	+ \equiv\lambda ab.a~S^{+}~b
+$$
+## Subtraction
+$$
+	- \equiv\lambda ab.a~P^{-}~b
+$$
+## Multiplication
+$$
+	*\equiv\lambda ab.b~\left( +~a \right)~ C_{0}
 $$
 ## Predecessor of 1
 $$
