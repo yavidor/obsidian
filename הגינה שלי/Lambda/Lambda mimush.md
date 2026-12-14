@@ -1,6 +1,6 @@
 ---
 permalink: fa71a290-2ff3-4e9b-bb77-ba95d986da38
-modified: 2026-12-14T12:03:00+02:00
+modified: 2026-12-14T12:04:24+02:00
 created: 2026-12-02T18:39:53+02:00
 cssclasses:
   - ltr
@@ -36,6 +36,8 @@ $$
 $$
 	*\equiv\lambda ab.b~\left( +~a \right)~ C_{0}
 $$
+## Division
+No way, it requires to define the [[מספרים רציונליים|rationals]] and I don't want to do it right now.
 ## Predecessor of 1
 $$
 	\begin{gather}
