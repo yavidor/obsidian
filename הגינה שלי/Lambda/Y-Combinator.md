@@ -2,11 +2,11 @@
 permalink: c397139a-7eea-48bf-80f8-f2b1e183708b
 cssclasses:
   - ltr
-modified: 2026-12-14T12:30:41+02:00
+modified: 2026-12-14T12:31:45+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 $$
-	Y\equiv\lambda f.\lambda x.\left( f~\left( x~~x \right)  \right) \left( \lambda x.f~\left( x~~x \right)  \right) 
+	Y\equiv\lambda f.\left(\lambda x. f~\left( x~~x \right)  \right) \left( \lambda x.f~\left( x~~x \right)  \right) 
 $$
 ```scheme
 (define Y
