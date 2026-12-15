@@ -1,6 +1,6 @@
 ---
 permalink: 53120900-7333-4102-9e83-17f0e21ab997
-modified: 2026-12-15T10:56:22+02:00
+modified: 2026-12-15T11:04:49+02:00
 created: 2026-12-15T09:34:03+02:00
 cssclasses:
   - ltr
@@ -191,16 +191,27 @@ $$
 $$
 Which is way easier to compute than the manual way.
 ## Theorem
-### A
+#### A
 $$
 	\mathbb{E}\left( aX \right) =a \mathbb{E}X
 $$
-### B
+#### B
 $$
 	\mathbb{E}\left( h_{1}\left( X \right) + h_{2}\left( X \right)  \right)  = \mathbb{E}h_{1}\left( X \right) +\mathbb{E}h_{2}\left( X \right) 
 $$
-### C
+#### C
 If $\mathbb{P}\left( X=a \right)=1$ then $\mathbb{E}X=a$
-### D
+#### D
 If $h_{1}>h_{2}$, then $\mathbb{E}h_{1}\left( X \right)\geq \mathbb{E}h_{2}\left( X \right)$
 In particular if $h\geq 0$ then $\mathbb{E}h\left( X \right)\geq 0$
+### Remark
+Actually for all random variables $X$ and $Y$ we have
+$$
+	\mathbb{E}\left( X+Y \right) = \mathbb{E}X+\mathbb{E}Y
+$$
+### Proof
+#### A
+Define $h\left( t \right)=at$ and then
+$$
+	\mathbb{E}\left( aX \right) = \mathbb{E} h\left( X\right) = \sum_{k} h\left( k \right) p_{X}\left( k \right) =\sum_{k}akp_{X}\left( k \right) =a\sum_{k}kp_{X}\left( k \right) = a\mathbb{E}X
+$$

@@ -1,15 +1,22 @@
 import random
 
+TRIALS = 100000000
+
 
 def X() -> float:
-    return random.randrange(1, 7) == 6
+    return random.randrange(1, 7) != 6
 
 
 def main():
     earnings: int = 1
-    for n in range(0, 1000):
-        if not X():
+    total: int = 0
+    for n in range(0, TRIALS):
+        while not X():
             earnings *= 2
+        print(f"Trial {n}: earnings {earnings}")
+        total += earnings
+        earnings = 1
+    print(f"Over {TRIALS} trials: avg earnings was {total/TRIALS}")
 
 
 if __name__ == "__main__":
