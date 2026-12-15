@@ -1,6 +1,6 @@
 ---
 permalink: 53120900-7333-4102-9e83-17f0e21ab997
-modified: 2026-12-15T10:33:30+02:00
+modified: 2026-12-15T10:39:37+02:00
 created: 2026-12-15T09:34:03+02:00
 cssclasses:
   - ltr
@@ -121,7 +121,7 @@ $$
 ## Theorem - Discrete
 If $X$ is a discrete and $h:\mathbb{R}\to \mathbb{R}$ then
 $$
-	\mathbb{E} h\left( x \right)  =\underbrace{ \sum_{a} }_{ \text{all values }X\text{ attains} } h\left( a \right) p_{X}\left( a \right) 
+	\mathbb{E} h\left( X \right)  =\underbrace{ \sum_{a} }_{ \text{all values }X\text{ attains} } h\left( a \right) p_{X}\left( a \right) 
 $$
 (Assuming this does not converge conditionally)
 ### Proof
@@ -156,4 +156,22 @@ $$
 	\end{gather}
 $$
 And so the expected earnings of the game is $\$1.25$
-## Theorem - 
+## Theorem - Continuous
+If $X$ is a continuous random variable and $h:\mathbb{R}\to \mathbb{R}$ is piece-wise [[רציפות|continuous]] then
+$$
+	\mathbb{E} h\left( X \right) = \int_{-\infty}^{\infty} h\left( a \right) f_{X}\left( a \right)  \, da
+$$
+### Proof
+We'll proof when $h\geq 0$ (I think we can just split to cases otherwise but I'm not sure at this point).
+By the tail formula
+$$
+	\mathbb{E}h\left( X \right) =\int_{0}^{\infty} \mathbb{P}\left( h\left( X \right) >t \right)  \, dt = ☺
+$$
+We'll define
+$$
+	A_{t}=\left\{ a\in R:h\left( a \right) >t \right\} \subseteq R=h^{-1}\left( \left( t,\infty \right)  \right) 
+$$
+So
+$$
+	☺= \int_{0}^{\infty} \mathbb{P}\left( X\in A_{t} \right)  \, dt = \int_{0}^{\infty} \left( \int_{A_{t}}f_{X}\left( s \right) \,ds \right)  \, dt 
+$$
