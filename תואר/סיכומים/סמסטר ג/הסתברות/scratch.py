@@ -10,12 +10,14 @@ def X() -> float:
 def main():
     earnings: int = 1
     total: int = 0
-    for n in range(0, TRIALS):
+    for n in range(1, TRIALS):
         while not X():
             earnings *= 2
-        print(f"Trial {n}: earnings {earnings}")
+        # print(f"Trial {n}: earnings {earnings}")
         total += earnings
         earnings = 1
+        if TRIALS % n == 0:
+            print(f"Over {n} trials: avg earnings was {total/n}")
     print(f"Over {TRIALS} trials: avg earnings was {total/TRIALS}")
 
 

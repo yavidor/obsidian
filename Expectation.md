@@ -1,6 +1,6 @@
 ---
 permalink: 53120900-7333-4102-9e83-17f0e21ab997
-modified: 2026-12-15T11:04:49+02:00
+modified: 2026-12-15T11:10:02+02:00
 created: 2026-12-15T09:34:03+02:00
 cssclasses:
   - ltr
@@ -214,4 +214,15 @@ $$
 Define $h\left( t \right)=at$ and then
 $$
 	\mathbb{E}\left( aX \right) = \mathbb{E} h\left( X\right) = \sum_{k} h\left( k \right) p_{X}\left( k \right) =\sum_{k}akp_{X}\left( k \right) =a\sum_{k}kp_{X}\left( k \right) = a\mathbb{E}X
+$$
+#### B
+##### Discrete case
+Kinda obvious
+##### Continuous case
+Set $h=h_{1}+h_{2}$ and now
+$$
+	\begin{gather}
+	\mathbb{E}\left( h_{1}\left( X \right) +h_{2}\left( X \right)  \right) = \mathbb{E}h\left( X \right) = \int_{-\infty}^{\infty} h\left( t \right) f_{X}\left( t \right)  \, dt = \int_{-\infty}^{\infty} \left( h_{1}\left( t \right) +h_{2}\left( t \right)  \right) f_{X}\left( t \right)  \, dt   \\
+	= \int_{-\infty}^{\infty} h_{1}\left( t \right) f_{X}\left( t \right)  \, dt  + \int_{-\infty}^{\infty} h_{2}\left( t \right) f_{X}\left( t \right)  \, dt  = \mathbb{E}h_{1}\left( X \right) +\mathbb{E}h_{2}\left( X \right) 
+	\end{gather}
 $$
