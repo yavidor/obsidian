@@ -1,10 +1,18 @@
-def X():
-    return 5 / 6
+import math
+import random
+
+
+def X(n: int) -> float:
+    return math.pow(random.randrange(0, 7) / 6, n)
+
+
+def Y(n: int) -> float:
+    return math.pow(2, X(n) - 1)
 
 
 def main():
-    X: float = 5 / 6
-    Y: float = 0
+    for i in range(0, 600):
+        print(X(i) * 6)
 
 
 if __name__ == "__main__":

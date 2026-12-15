@@ -1,6 +1,6 @@
 ---
 permalink: 53120900-7333-4102-9e83-17f0e21ab997
-modified: 2026-12-15T10:39:37+02:00
+modified: 2026-12-15T10:45:40+02:00
 created: 2026-12-15T09:34:03+02:00
 cssclasses:
   - ltr
@@ -169,9 +169,18 @@ $$
 $$
 We'll define
 $$
-	A_{t}=\left\{ a\in R:h\left( a \right) >t \right\} \subseteq R=h^{-1}\left( \left( t,\infty \right)  \right) 
+	A_{t}=\left\{ a\in R:h\left( a \right) >t \right\} \subseteq \mathbb{R}=h^{-1}\left( \left( t,\infty \right)  \right) 
 $$
+(note that $h^{-1}$ is the pre-image)
 So
 $$
 	☺= \int_{0}^{\infty} \mathbb{P}\left( X\in A_{t} \right)  \, dt = \int_{0}^{\infty} \left( \int_{A_{t}}f_{X}\left( s \right) \,ds \right)  \, dt 
+$$
+And now if we define
+$$
+C=\left\{ \left( t,s \right) : t>0, s \in A_{t} \right\} = \left\{ \left( t,s \right) : t>0,h\left( s \right) >t \right\} \subseteq \mathbb{R}^{2}
+$$
+So by fubini
+$$
+	☺ = \iint_{C} f_{X}\left( s \right) \,dtds= \int_{s=-\infty}^{\infty} \left( \int_{t=0}^{h\left( s \right) } f_{X}\left( s \right)  \, dt  \right)  \, ds = \int_{-\infty}^{\infty} h\left( s \right) f_{X}\left( s \right)  \, ds  
 $$
