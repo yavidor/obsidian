@@ -12,7 +12,7 @@ aliases:
   - random variable
 cssclasses:
   - ltr
-modified: 2026-12-09T12:38:39+02:00
+modified: 2026-12-15T13:03:16+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition
@@ -311,7 +311,6 @@ So if $C \subseteq \left[ 0,1 \right]$ is the cantor set $\mathbb{P}\left( X\in 
 For every $a\in \mathbb{R}$, $\mathbb{P}\left( X=a \right)=0$, since there's at most *one* $\omega \in\Omega^{\infty}$ such that $X\left( \omega \right)=a$.
 $X$ is also not cont, essentially since $C$ contains to intervals.
 I'm not sure what's the point here
-
 # Functions of random variables
 Let $\left( \Omega, \mathcal{F}, \mathbb{P}\right)$ be a probability space and $X:\Omega\to \mathbb{R}$ a random variable.
 Given $h:\mathbb{R}\to \mathbb{R}$ we can consider $h\left( X \right)= h \circ X$
