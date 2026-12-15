@@ -40,9 +40,9 @@
   "interfaceLanguage": "auto",
   "chartColumns": false,
   "draft": {
-    "savedAt": 1797321109239,
-    "sourcePath": null,
-    "originalBlockText": null,
+    "savedAt": 1797329729596,
+    "sourcePath": "תואר/סיכומים/סמסטר ג/תורת הקבוצות/תרגול 7.md",
+    "originalBlockText": "```easy-tikz\nshow x from -1.2 to 1.2 and y from 0.8 to 3.2\nraw tool {\"type\":\"data\",\"name\":\"D1\",\"source\":\"list\",\"points\":\"(0,1);(0,2);(0,3);(1,1);(1,2);(1,3);(2,1);(2,2);(2,3);\"}\nmark the data\n```",
     "data": {
       "v": 4,
       "dimension": false,
@@ -51,8 +51,8 @@
       "size_x_cm": 10,
       "size_y_cm": 10,
       "show_axis_label": true,
-      "axis_label_x": "$t$",
-      "axis_label_y": "$s$",
+      "axis_label_x": "x",
+      "axis_label_y": "y",
       "showAxis": true,
       "showLargeGrid": "auto",
       "showSmallGrid": false,
@@ -68,10 +68,10 @@
       "numbers_at_z": "",
       "gridSize": 5,
       "majorTickNum": 8,
-      "xmin": "-0.5",
-      "xmax": "9.5",
-      "ymin": "-0.5",
-      "ymax": "9.5",
+      "xmin": "0",
+      "xmax": "2.2",
+      "ymin": "0.8",
+      "ymax": "3.2",
       "zmin": "-5",
       "zmax": "5",
       "fitY": false,
@@ -82,8 +82,8 @@
       "axis_names": "auto",
       "axis_numbers": "auto",
       "covered_numbers": "auto",
-      "axis_label_place_x": "end",
-      "axis_label_place_y": "end",
+      "axis_label_place_x": "auto",
+      "axis_label_place_y": "auto",
       "coordinateSystem": "cartesian",
       "axis_label_x_polar": "",
       "axis_label_y_polar": "",
@@ -93,52 +93,37 @@
       "zoom3D": 1,
       "boxAspect": "true",
       "previewSize": 760,
-      "functions": [
-        {
-          "expression": "t",
-          "domain": "0:10",
-          "showLegend": false,
-          "fill": false,
-          "fillOpacity": 0.2,
-          "fillPattern": "solid",
-          "tangent": false,
-          "color": "black",
-          "dashed": false,
-          "tangentPoint": "",
-          "extrema": false,
-          "thickness": "",
-          "parametric": false,
-          "expressionY": "",
-          "name": "f1"
-        }
-      ],
+      "functions": [],
       "functions3D": [],
       "tools": [
         {
-          "type": "region",
+          "type": "data",
+          "color": "black",
+          "source": "list",
+          "points": "(0,1);(0,2);(0,3);(1,1);(1,2);(1,3);(2,1);(2,2);(2,3);",
+          "xColumn": "",
+          "yColumn": "",
+          "id": "t0",
+          "name": "D1"
+        },
+        {
+          "type": "dataPlot",
           "color": "blue",
-          "conditions": [
-            "0 < x < y",
-            ""
-          ],
-          "conditionLabels": [
-            "",
-            ""
-          ],
-          "fill": true,
-          "fillOpacity": 0.2,
-          "fillPattern": "solid",
-          "outline": "none",
+          "data": "D1",
+          "style": "points",
+          "size": "normal",
           "thickness": "thin",
-          "constraintLines": false,
+          "dashed": false,
+          "fillOpacity": 0.35,
           "label": "",
-          "id": "v74sbe",
-          "name": "R1"
+          "valueLabel": false,
+          "id": "t1",
+          "name": "DP1"
         }
       ],
       "annotations": [],
       "parameters": [],
-      "variables": "t, s",
+      "variables": "x, y",
       "equalScale": false,
       "showSlidersInNote": true
     }
