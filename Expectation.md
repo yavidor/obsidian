@@ -1,6 +1,6 @@
 ---
 permalink: 53120900-7333-4102-9e83-17f0e21ab997
-modified: 2026-12-15T11:10:02+02:00
+modified: 2026-12-15T11:18:48+02:00
 created: 2026-12-15T09:34:03+02:00
 cssclasses:
   - ltr
@@ -232,4 +232,19 @@ Obvious
 ##### Discrete case
 $$
 	\mathbb{E}h_{1}\left( X \right) =\sum_{a}h_{1}\left( a \right) p_{X}\left( a \right) \geq \sum_{a}h_{2}\left( a \right) p_{X}\left( a \right) = \mathbb{E}h_{2}\left( X \right) 
+$$
+## Proposition
+Assume $X\geq 0$ and $\mathbb{E}X=0$ then $\mathbb{P}\left( X=0 \right)=1$
+### Proof
+Fix $n \in \mathbb{N}$ and
+$$
+	0=\mathbb{E}x=\int_{0}^{\infty} \mathbb{P}\left( X>t \right)  \, dt \geq \int_{0}^{\frac{1}{n}} \mathbb{P}\left( X>t \right)  \, dt \geq \int_{0}^{\frac{1}{n}} \mathbb{P}\left( X> \frac{1}{n} \right)  \, dt = \frac{1}{n} \mathbb{P}\left( X> \frac{1}{n} \right)  
+$$
+So $\mathbb{P}\left( X> \frac{1}{n} \right)=0$ for all $n$ and such 
+$$
+\begin{gather}
+
+F_{X}\left( \frac{1}{n} \right)=\mathbb{P}\left( X\leq \frac{1}{n} \right)=1 \\
+\implies F_{X}\left( 0 \right)= \lim_{ n \to \infty } F_{X}\left( \frac{1}{n} \right)=1 \implies \mathbb{P}\left( X=0 \right)=1
+\end{gather}
 $$
