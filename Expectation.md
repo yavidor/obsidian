@@ -226,3 +226,10 @@ $$
 	= \int_{-\infty}^{\infty} h_{1}\left( t \right) f_{X}\left( t \right)  \, dt  + \int_{-\infty}^{\infty} h_{2}\left( t \right) f_{X}\left( t \right)  \, dt  = \mathbb{E}h_{1}\left( X \right) +\mathbb{E}h_{2}\left( X \right) 
 	\end{gather}
 $$
+#### C
+Obvious
+#### D
+##### Discrete case
+$$
+	\mathbb{E}h_{1}\left( X \right) =\sum_{a}h_{1}\left( a \right) p_{X}\left( a \right) \geq \sum_{a}h_{2}\left( a \right) p_{X}\left( a \right) = \mathbb{E}h_{2}\left( X \right) 
+$$

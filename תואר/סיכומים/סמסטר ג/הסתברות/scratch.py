@@ -1,6 +1,6 @@
 import random
 
-TRIALS = 100000000
+TRIALS = 1000000000
 
 
 def X() -> float:
