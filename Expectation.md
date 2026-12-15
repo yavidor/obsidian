@@ -1,6 +1,6 @@
 ---
 permalink: 53120900-7333-4102-9e83-17f0e21ab997
-modified: 2026-12-15T10:45:40+02:00
+modified: 2026-12-15T10:56:22+02:00
 created: 2026-12-15T09:34:03+02:00
 cssclasses:
   - ltr
@@ -152,7 +152,7 @@ $$
 	\begin{gather}
 	
 	\mathbb{E}Y= \mathbb{E}2^{X-1}= \sum_{n} 2^{n-1} p_{X}\left( n \right) = \sum_{n=1}^{\infty}  2^{n-1} \cdot \left( \frac{1}{6} \right) ^{n-1} \cdot\frac{ 5}{6} \\
-	= \frac{5}{6} \sum_{n=1}^{\infty}  \left( \frac{1}{3} \right) ^{n-1} = \frac{5}{6} \cdot \frac{ 1}{1-\frac{1}{3}} = \frac{5}{6} \frac{\cdot 3}{2} = \frac{5}{4}
+	= \frac{5}{6} \sum_{n=1}^{\infty}  \left( \frac{1}{3} \right) ^{n-1} = \frac{5}{6} \cdot \frac{ 1}{1-\frac{1}{3}} = \frac{5}{6} \cdot \frac{ 3}{2} = \frac{5}{4}
 	\end{gather}
 $$
 And so the expected earnings of the game is $\$1.25$
@@ -180,7 +180,27 @@ And now if we define
 $$
 C=\left\{ \left( t,s \right) : t>0, s \in A_{t} \right\} = \left\{ \left( t,s \right) : t>0,h\left( s \right) >t \right\} \subseteq \mathbb{R}^{2}
 $$
-So by fubini
+So by Fubini
 $$
 	☺ = \iint_{C} f_{X}\left( s \right) \,dtds= \int_{s=-\infty}^{\infty} \left( \int_{t=0}^{h\left( s \right) } f_{X}\left( s \right)  \, dt  \right)  \, ds = \int_{-\infty}^{\infty} h\left( s \right) f_{X}\left( s \right)  \, ds  
 $$
+## Example
+Assume $X\sim Uni\left[ -2,3 \right]$
+$$
+	\mathbb{E}X^{2}= \int_{-\infty}^{\infty} a^{2}f_{X}\left( a \right)  \, da= \int_{-2}^{3} a^{2} \cdot\frac{1}{3} \, da  = \frac{a^{3}}{15}\bigg|^{3}_{-2} = \frac{35}{15}
+$$
+Which is way easier to compute than the manual way.
+## Theorem
+### A
+$$
+	\mathbb{E}\left( aX \right) =a \mathbb{E}X
+$$
+### B
+$$
+	\mathbb{E}\left( h_{1}\left( X \right) + h_{2}\left( X \right)  \right)  = \mathbb{E}h_{1}\left( X \right) +\mathbb{E}h_{2}\left( X \right) 
+$$
+### C
+If $\mathbb{P}\left( X=a \right)=1$ then $\mathbb{E}X=a$
+### D
+If $h_{1}>h_{2}$, then $\mathbb{E}h_{1}\left( X \right)\geq \mathbb{E}h_{2}\left( X \right)$
+In particular if $h\geq 0$ then $\mathbb{E}h\left( X \right)\geq 0$
