@@ -1,7 +1,15 @@
 ---
 permalink: 53120900-7333-4102-9e83-17f0e21ab997
-modified: 2026-12-15T10:14:27+02:00
+modified: 2026-12-15T10:16:36+02:00
 created: 2026-12-15T09:34:03+02:00
+cssclasses:
+  - ltr
+tags:
+  - תואר
+  - מונחים
+  - הסתברות
+uni_subjects:
+  - הסתברות
 ---
 
 # Definition
@@ -138,4 +146,8 @@ Liran gives us $\$1$, we roll a die, and if the result is ${6}$ he doubles our m
 What is our expected earnings?
 $X=\#\text{rolls}, Y=\text{Our winnings}$
 Since we roll again and again until we get something except a six, $X$ is $\frac{5}{6}$ again and again and such $X\sim Geo\left( \frac{5}{6} \right)$.
-Each time we succeed $Y$ doubles, until we stop getting sixes (including), and such $Y=2^{X-1}$
+Each time we succeed $Y$ doubles, until we stop getting sixes (including), and such $Y=2^{X-1}$.
+So
+$$
+	\mathbb{E}Y= \mathbb{E}2^{X-1}= \sum_{n} 
+$$
