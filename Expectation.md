@@ -1,6 +1,6 @@
 ---
 permalink: 53120900-7333-4102-9e83-17f0e21ab997
-modified: 2026-12-15T10:19:23+02:00
+modified: 2026-12-15T10:33:30+02:00
 created: 2026-12-15T09:34:03+02:00
 cssclasses:
   - ltr
@@ -118,7 +118,7 @@ $$
 	\int_{0}^{\infty} \mathbb{P}\left( X>t \right) -\mathbb{P}\left( X<-t \right)  \, dt = \int_{-\infty}^{\infty} sf_{X}\left( s \right)  \, ds= \mathbb{E}{X}  
 $$
 # Expectation of a function of a random variable
-## Theorem
+## Theorem - Discrete
 If $X$ is a discrete and $h:\mathbb{R}\to \mathbb{R}$ then
 $$
 	\mathbb{E} h\left( x \right)  =\underbrace{ \sum_{a} }_{ \text{all values }X\text{ attains} } h\left( a \right) p_{X}\left( a \right) 
@@ -155,3 +155,5 @@ $$
 	= \frac{5}{6} \sum_{n=1}^{\infty}  \left( \frac{1}{3} \right) ^{n-1} = \frac{5}{6} \cdot \frac{ 1}{1-\frac{1}{3}} = \frac{5}{6} \frac{\cdot 3}{2} = \frac{5}{4}
 	\end{gather}
 $$
+And so the expected earnings of the game is $\$1.25$
+## Theorem - 
