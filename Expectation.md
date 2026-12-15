@@ -1,6 +1,6 @@
 ---
 permalink: 53120900-7333-4102-9e83-17f0e21ab997
-modified: 2026-12-15T10:16:36+02:00
+modified: 2026-12-15T10:19:23+02:00
 created: 2026-12-15T09:34:03+02:00
 cssclasses:
   - ltr
@@ -149,5 +149,9 @@ Since we roll again and again until we get something except a six, $X$ is $\frac
 Each time we succeed $Y$ doubles, until we stop getting sixes (including), and such $Y=2^{X-1}$.
 So
 $$
-	\mathbb{E}Y= \mathbb{E}2^{X-1}= \sum_{n} 
+	\begin{gather}
+	
+	\mathbb{E}Y= \mathbb{E}2^{X-1}= \sum_{n} 2^{n-1} p_{X}\left( n \right) = \sum_{n=1}^{\infty}  2^{n-1} \cdot \left( \frac{1}{6} \right) ^{n-1} \cdot\frac{ 5}{6} \\
+	= \frac{5}{6} \sum_{n=1}^{\infty}  \left( \frac{1}{3} \right) ^{n-1} = \frac{5}{6} \cdot \frac{ 1}{1-\frac{1}{3}} = \frac{5}{6} \frac{\cdot 3}{2} = \frac{5}{4}
+	\end{gather}
 $$
