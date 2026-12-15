@@ -1,6 +1,6 @@
 ---
 permalink: 53120900-7333-4102-9e83-17f0e21ab997
-modified: 2026-12-15T09:42:30+02:00
+modified: 2026-12-15T10:03:00+02:00
 created: 2026-12-15T09:34:03+02:00
 ---
 
@@ -11,20 +11,20 @@ created: 2026-12-15T09:34:03+02:00
 
 If $X$ is a [[Random Variables#Discrete random variables|discrete random variable]] then
 $$
-	\mathbb{E}_{X} = \sum_{a} a p_{X}\left( a \right) 
+	\mathbb{E}{X} = \sum_{a} a p_{X}\left( a \right) 
 $$
 If $X$ is continuous then
 $$
-	\mathbb{E}_{X} = \int_{-\infty}^{\infty} af_{X}\left( a \right)  \, da
+	\mathbb{E}{X} = \int_{-\infty}^{\infty} af_{X}\left( a \right)  \, da
 $$
 # Theorem (The tail formula)
-If $X$ is a [[Random Variables|random variable]] such that $\mathbb{E}_{X}$ is defined, then
+If $X$ is a [[Random Variables|random variable]] such that $\mathbb{E}{X}$ is defined, then
 $$
-	\mathbb{E}_{X} = \int_{0}^{\infty} \left( \mathbb{P}\left( X>t \right) -\mathbb{P}\left( X<-t \right)  \right)  \, dt 
+	\mathbb{E}{X} = \int_{0}^{\infty} \left( \mathbb{P}\left( X>t \right) -\mathbb{P}\left( X<-t \right)  \right)  \, dt 
 $$
 In particular, if $X\geq0$ then 
 $$
-	\mathbb{E}_{X}= \int_{0}^{\infty} \mathbb{P}\left( X>t \right)  \, dt 
+	\mathbb{E}{X}= \int_{0}^{\infty} \mathbb{P}\left( X>t \right)  \, dt 
 $$
 This is true for all random variables
 ## Example
@@ -34,7 +34,7 @@ $$
 $$
 And so
 $$
-	\mathbb{E}_{X}=\int_{0}^{\infty} e^{ -\lambda t } \, dt= \frac{e^{ -\lambda t }}{-\lambda}\bigg|^\infty _{0} = \frac{1}{\lambda}
+	\mathbb{E}{X}=\int_{0}^{\infty} e^{ -\lambda t } \, dt= \frac{e^{ -\lambda t }}{-\lambda}\bigg|^\infty _{0} = \frac{1}{\lambda}
 $$
 
 > [!DANGER] THIS IS NOT ROSS CERTIFIED
@@ -45,3 +45,73 @@ $$
 > .
 > But it kinda is...
 
+## Proof (for the continuous case)
+$$
+	\int_{0}^{\infty} \mathbb{P}\left( X>t \right)  \, dt = \int_{0}^{\infty} \left( \int_{t}^{\infty} f_{X}\left( s \right)  \, ds  \right)  \, dt  
+$$
+We want to Fubini the shit out of this integral
+The inner integral goes from $t$ to $\infty$, the outer integral goes from $0$ to $\infty$
+so it looks like this
+```tikz
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\begin{document}
+\begin{tikzpicture}
+\definecolor{etBlue}{HTML}{3498DB}
+\definecolor{etzTick}{HTML}{8B8D98}
+\definecolor{etzAxis}{HTML}{B4B7C2}
+\definecolor{etzGrid}{HTML}{61719B}
+\begin{axis}[
+  width=10cm, height=10cm,
+  xlabel={$t$}, ylabel={$s$},
+  xmin=-0.5, xmax=9.5, ymin=-0.5, ymax=9.5,
+  axis x line=middle, axis y line=middle,
+  axis line style={draw=etzAxis, line width=0.45pt, -},
+  major tick length=0pt, minor tick length=0pt,
+  tick label style={font=\scriptsize, text=etzTick},
+  xlabel style={at={(axis description cs:1,0.05)}, anchor=west, xshift=3pt},
+  ylabel style={at={(axis description cs:0.05,1)}, anchor=south, yshift=3pt},
+  grid=major,
+  major grid style={draw=etzGrid, draw opacity=0.12}, minor grid style={draw=etzGrid, draw opacity=0.06},
+  xtick={0,1,2,3,4,5,6,7,8,9},
+  xticklabels={{},{$\pgfmathprintnumber{1}$},{$\pgfmathprintnumber{2}$},{$\pgfmathprintnumber{3}$},{$\pgfmathprintnumber{4}$},{$\pgfmathprintnumber{5}$},{$\pgfmathprintnumber{6}$},{$\pgfmathprintnumber{7}$},{$\pgfmathprintnumber{8}$},{$\pgfmathprintnumber{9}$}},
+  ytick={0,1,2,3,4,5,6,7,8,9},
+  yticklabels={{},{$\pgfmathprintnumber{1}$},{$\pgfmathprintnumber{2}$},{$\pgfmathprintnumber{3}$},{$\pgfmathprintnumber{4}$},{$\pgfmathprintnumber{5}$},{$\pgfmathprintnumber{6}$},{$\pgfmathprintnumber{7}$},{$\pgfmathprintnumber{8}$},{$\pgfmathprintnumber{9}$}},
+  trig format plots=rad,
+  unbounded coords=jump,
+  restrict x to domain=-100.5:109.5, restrict y to domain=-100.5:109.5,
+  clip mode=individual,
+  set layers,
+]
+\begin{pgfonlayer}{axis background}
+% R1
+\fill[etBlue, fill opacity=0.2, even odd rule] (axis cs:9.5,9.5) -- (axis cs:0,9.5) -- (axis cs:0,0) -- cycle;
+\end{pgfonlayer}
+% f1
+\addplot[black, thick, domain=0:9.5, samples=300, forget plot] {x};
+\end{axis}
+\end{tikzpicture}
+\end{document}
+```
+We can write it as follows
+$$
+	D=\left\{ \left( t,s \right) :0\leq t\leq s \right\} 
+$$
+And now just like #אינפי/אינפי2 two while completely ignoring the fact that it's an improper integral we get
+$$
+	\int_{s=0}^{\infty} \left( \int_{t=0}^{s} f_{X}\left( s \right)  \, dt  \right)  \, ds = \int_{0}^{\infty} sf_{X}\left( s \right)  \, ds  
+$$
+And similarly
+$$
+\int_{0}^{\infty} \mathbb{P}\left( X<-t \right)  \, dt = -\int_{-\infty}^{0} sf_{X}\left( s \right)   \, ds
+$$
+Summing both we we get
+$$
+	\int_{0}^{\infty} \mathbb{P}\left( X>t \right) -\mathbb{P}\left( X<-t \right)  \, dt = \int_{-\infty}^{\infty} sf_{X}\left( s \right)  \, ds= \mathbb{E}{X}  
+$$
+# Expectation of a function of a random variable
+## Theorem
+If $X$ is a discrete and $h:\mathbb{R}\to \mathbb{R}$ then
+$$
+	\mathbb{E} h\left( x \right)  =\underbrace{ \sum_{a} }_{ \text{all values }X\text{ attains} } h\left( a \right) p_{X}\left( a \right) 
+$$
