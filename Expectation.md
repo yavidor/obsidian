@@ -1,6 +1,6 @@
 ---
 permalink: 53120900-7333-4102-9e83-17f0e21ab997
-modified: 2026-12-15T10:03:00+02:00
+modified: 2026-12-15T10:14:27+02:00
 created: 2026-12-15T09:34:03+02:00
 ---
 
@@ -115,3 +115,27 @@ If $X$ is a discrete and $h:\mathbb{R}\to \mathbb{R}$ then
 $$
 	\mathbb{E} h\left( x \right)  =\underbrace{ \sum_{a} }_{ \text{all values }X\text{ attains} } h\left( a \right) p_{X}\left( a \right) 
 $$
+(Assuming this does not converge conditionally)
+### Proof
+Recall $Y=h\left( X \right)$ is also a discrete random variable ([[Random Variables#Functions of random variables|discussed here]]) and 
+$$
+p_{Y}\left( b \right) = \sum_{a:h\left( a \right) =b} p_{X}\left( a \right) 
+$$
+So
+$$
+	\mathbb{E}Y = \sum_{b} b p_{Y}\left( b \right) = \sum_{b}\sum_{a:h\left( a \right) =b}b p_{X}\left( a \right) 
+$$
+We'll change the order of summation because we can apparently
+$$
+	\sum_{a}\sum_{b:h\left( a \right) =b} b p_{X}\left( a \right) 
+$$
+Note that by the uniqueness property of a [[פונקציה|function]], for each $a$ there is only one $b$ such that $h\left( a \right)=b$. And such
+$$
+	= \sum_{a}h\left( a \right) p_{X}\left( a \right) 
+$$
+## Example
+Liran gives us $\$1$, we roll a die, and if the result is ${6}$ he doubles our money and we roll again. Otherwise the game is over.
+What is our expected earnings?
+$X=\#\text{rolls}, Y=\text{Our winnings}$
+Since we roll again and again until we get something except a six, $X$ is $\frac{5}{6}$ again and again and such $X\sim Geo\left( \frac{5}{6} \right)$.
+Each time we succeed $Y$ doubles, until we stop getting sixes (including), and such $Y=2^{X-1}$
