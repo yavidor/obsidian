@@ -1,6 +1,6 @@
 import random
 
-TRIALS = 10000000
+TRIALS = 1000000000
 
 
 def X() -> float:
@@ -17,8 +17,12 @@ def main():
         total += earnings
         earnings = 1
         if TRIALS % n == 0:
-            print(f"Over {n} trials: avg earnings was {total/n}")
-    print(f"Over {TRIALS} trials total: avg earnings was {total/TRIALS}")
+            print(
+                f"Over {n} trials: avg earnings was {total/n}, difference from expecation is: {abs(1.25 - (total/n))}"
+            )
+    print(
+        f"Over {TRIALS} trials total: avg earnings was {total/TRIALS}, difference from expecation is: {abs(1.25 - (total/TRIALS))}"
+    )
 
 
 if __name__ == "__main__":
