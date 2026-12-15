@@ -1,6 +1,6 @@
 ---
 permalink: 53120900-7333-4102-9e83-17f0e21ab997
-modified: 2026-12-15T09:41:17+02:00
+modified: 2026-12-15T09:42:30+02:00
 created: 2026-12-15T09:34:03+02:00
 ---
 
@@ -37,7 +37,7 @@ $$
 	\mathbb{E}_{X}=\int_{0}^{\infty} e^{ -\lambda t } \, dt= \frac{e^{ -\lambda t }}{-\lambda}\bigg|^\infty _{0} = \frac{1}{\lambda}
 $$
 
-> [!DANGER] Improper integral
+> [!DANGER] THIS IS NOT ROSS CERTIFIED
 > THIS IS NOT HOW YOU SOLVE AN [[אינטגרל לא אמיתי|IMPROPER INTEGRAL]]
 > .
 > .
