@@ -1,6 +1,6 @@
 ---
 permalink: fa71a290-2ff3-4e9b-bb77-ba95d986da38
-modified: 2026-12-14T12:52:42+02:00
+modified: 2026-12-16T20:21:36+02:00
 created: 2026-12-02T18:39:53+02:00
 cssclasses:
   - ltr
@@ -17,7 +17,7 @@ $$
 # Predecessor
 ## Step
 $$
-	p^{-} \equiv \lambda p. \left< (\pi^{2}_{2} ~~p),\left( S^{+} ~(\pi^{2}_{1}~~p) \right)   \right> 
+	p^{-} \equiv \lambda p. \left< (\pi^{2}_{2} ~~p),\left( S^{+} ~(\pi^{2}_{2}~~p) \right)   \right> 
 $$
 ## "Main"
 $$
