@@ -21,7 +21,7 @@ $$
 $$
 ## "Main"
 $$
-P^{-} \equiv \lambda n.\pi^{2}_{1} \left( n ~p^{-}~\left< C_{0},C_{0} \right>  \right) 
+P^{-} \equiv \lambda n.\pi^{2}_{1} \left( n ~~p^{-}~\left< C_{0},C_{0} \right>  \right) 
 $$
 ## Division
 No way, it requires to define the [[מספרים רציונליים|rationals]] and I don't want to do it right now.
