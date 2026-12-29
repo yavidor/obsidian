@@ -8,7 +8,7 @@ uni_subjects:
   - הסתברות
 cssclasses:
   - ltr
-modified: 2026-11-30T13:10:48+02:00
+modified: 2026-12-28T18:10:10+02:00
 created: 2026-11-15T12:10:53+02:00
 ---
 # Definition
@@ -227,7 +227,7 @@ $$
 	\mathbb{P}\left( X=a \right) =\mathbb{P}\left( X\leq a \right) -\mathbb{P}\left( X<a \right)  = \lim_{ t \to a^{+} } F_{X}\left( t \right) -\lim_{ t \to a^{-} } F_{X}\left( t \right) 
 $$
 Which can be called "the jump at $a$" (but that's a not very formal term)
-##### Corollary to to corollary
+##### Corollary to the corollary
 $$
 	\mathbb{P}\left( X=a \right) =0 \iff F_{X}\text{ is continous at }a
 $$
