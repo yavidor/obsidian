@@ -145,7 +145,7 @@ For $t>0$
 $$
 	F_{X}\left( t \right) = \int_{-\infty}^{t} f_{x}= \int_{0}^{t} \lambda e^{ -\lambda a }\,da = -e^{ -\lambda a }\bigg|^t_{0} = 1-e^{ -\lambda t }
 $$
-But that one is annoying, so peopl mostly use
+But that one is annoying, so people mostly use
 $$
 	\mathbb{P}\left( X>t \right) = e^{ -\lambda t }
 $$
